@@ -1,0 +1,2 @@
+# Copy to .dev.vars for `npm run dev` (wrangler dev reads it). Never commit .dev.vars.
+SETUP_CODE=local-dev-code

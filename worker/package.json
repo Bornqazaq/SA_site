@@ -1,0 +1,24 @@
+{
+  "name": "master-roadmap-worker",
+  "private": true,
+  "type": "module",
+  "description": "Master Roadmap API on Cloudflare Workers + D1. Same API as ../server.mjs.",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply roadmap --local && wrangler dev",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "backup-to-sql": "node scripts/backup-to-sql.ts",
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:dry": "node scripts/deploy.mjs --dry-run"
+  },
+  "dependencies": {
+    "hono": "^5.0.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261209.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  }
+}

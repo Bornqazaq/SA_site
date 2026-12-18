@@ -1,0 +1,30 @@
+// Cloudflare Worker: API in src/index.ts, frontend from ../web/dist (run `npm run build` in web/ first).
+{
+  "name": "master-roadmap",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // The site opens at https://yerbulekov.com (the domain must be added to this Cloudflare account) and at the free workers.dev address.
+  "workers_dev": true,
+  "routes": [{ "pattern": "yerbulekov.com", "custom_domain": true }],
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "../web/dist",
+    "not_found_handling": "single-page-application",
+    // Only /api/* goes through the Worker; every other path is a static file.
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "roadmap",
+      // `npm run deploy` creates the database and writes its id here. Or run `npx wrangler d1 create roadmap` yourself and paste the id.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // "1": login required (always on the hosted site). "0": requests without a session act as the owner.
+    "AUTH_ENABLED": "1"
+  }
+  // Secret (not stored here): SETUP_CODE. `npm run deploy` generates it and prints it once. Locally it comes from worker/.dev.vars.
+}

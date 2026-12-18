@@ -1,0 +1,35 @@
+# Local data: database, WAL files, JSON backups
+data/*
+!data/.gitkeep
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+
+# Test runtime directories
+tests/.runtime-*
+
+# Old local code backups
+backup-code-*/
+
+# Dependencies and logs
+node_modules/
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Frontend build output
+web/dist/
+
+# Wrangler local state (local D1)
+.wrangler/
+
+# Cloudflare local secrets
+.dev.vars
+.dev.vars.*
+!.dev.vars.example

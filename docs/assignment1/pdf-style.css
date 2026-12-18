@@ -1,0 +1,23 @@
+@page { size: A4; margin: 18mm 16mm; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #111; }
+header#title-block-header { display: none; }
+.titlepage { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+.titlepage .course { font-size: 12pt; color: #444; margin-bottom: 30mm; }
+.titlepage .maintitle { font-size: 28pt; margin: 0 0 8mm; border: none; }
+.titlepage .subtitle { font-size: 15pt; margin-bottom: 40mm; }
+.titlepage .team { font-size: 13pt; line-height: 1.7; margin-bottom: 20mm; }
+.titlepage .date { color: #444; }
+h1 { font-size: 16pt; border-bottom: 2px solid #1f4e79; padding-bottom: 2mm; margin-top: 8mm; color: #1f4e79; }
+h3 { font-size: 11.5pt; margin: 6mm 0 1mm; color: #1f4e79; page-break-after: avoid; }
+h3 + p { page-break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; font-size: 8.6pt; }
+th, td { border: 1px solid #888; padding: 3px 5px; vertical-align: top; text-align: left; }
+th { background: #dce6f1; }
+tr { page-break-inside: avoid; }
+td:first-child { font-weight: bold; white-space: nowrap; }
+.qatable col:nth-child(1) { width: 6%; } .qatable col:nth-child(2) { width: 30%; } .qatable col:nth-child(3) { width: 28%; } .qatable col:nth-child(4) { width: 36%; }
+img.diagram, figure img { height: 245mm; width: auto; max-width: 100%; }
+figure { margin: 0; page-break-inside: avoid; page-break-before: always; page-break-after: always; text-align: center; }
+figcaption { font-size: 9pt; color: #444; }
+code { font-size: 9pt; }
+#task-3\.-high-level-architecture-diagram-c4-container { page-break-before: always; }
